@@ -16,6 +16,14 @@ C:\Users\souji1103\AppData\Local\Android\sdk\platform-tools>adb kill-server
 C:\Users\souji1103\AppData\Local\Android\sdk\platform-tools>adb start-server
 ```
 
+### android.os.Build
+
+| key | value |
+|---|---|
+| MODEL | BRAVIA 4K 2015 |
+| DEVICE | SVP-DTV15 |
+| HARDWARE | mt5890 |
+
 ### 対応コーデック
 ```
 0 : 0:OMX.google.mp3.decoder : Decoder : audio/mpeg
