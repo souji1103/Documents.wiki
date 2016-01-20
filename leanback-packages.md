@@ -24,11 +24,27 @@
 
 ## android.support.v17.leanback.widget
 
-* View
-* Presenter
-* Adapter
-* Action
-* PresenterSelector
+* http://developer.android.com/intl/ja/reference/android/support/v17/leanback/widget/package-summary.html
+* 低レベルなUI要素
+
+### ObjectAdapter
+* 各データモデルのIF
+* データモデルから対応するPresenterを生成する
+
+### Presenter
+* View を生成し、データをbindする
+* 既存の Android の Adapter クラスに近い
+
+### PresenterSelector
+
+
+### DataModel
+* Row
+* ListRow
+
+### View
+### Action
+
 
 
 
