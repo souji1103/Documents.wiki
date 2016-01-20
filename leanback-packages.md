@@ -9,11 +9,16 @@
 
 ### Fragment
 * XXXSupportFragment と XXXFragment の両方用意されているが機能は同じ
-  * Platform の Fragment、 support ライブラリの Fragment のどちら系列か
-  * 12種類くらい
+  * android.app.Fragment 系列と android.support.v4.app.Fragment 系列の両方が用意されている 
 * BrowseFragment
+  * 一覧
+  * “fastlane” navigation の1行と、各ヘッダが 1対1 対応する
 * DetailsFramgent
+  * 一番上のレイヤーに表示する概要、ユーザが操作による幾つかのアクション、或いは追加/関連アイテムから構成される
+  * DetailsOverviewRow などの概要を表示する Row を慣例的に ObjectAdapter の最初の要素に渡す
 * PlaybackOverlayFragment
+  * 再生制御
+  * PlaybackControlGlue と一緒に使うのがおすすめ
 * SearchFragment
 * GuidedStepFragment
 
