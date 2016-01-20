@@ -1,13 +1,15 @@
 # Packages
 
-主要なものは app と widget
+* 主要なものは app と widget
+
+![](https://github.com/souji1103/Documents/wiki/images/androidtv/ss00002.jpg)
 
 ## android.support.v17.leanback.app
-![](https://raw.githubusercontent.com/wiki/souji1103/Documents/images/androidtv/ss00000.jpg)
-
 * http://developer.android.com/intl/ja/reference/android/support/v17/leanback/app/package-summary.html
 * 高レベルなUI要素
 * 十数種類の Fragment と少しの Helper
+
+![](https://github.com/souji1103/Documents/wiki/images/androidtv/ss00000.jpg)
 
 ### Fragment
 * XXXSupportFragment と XXXFragment の両方用意されているが機能は同じ
