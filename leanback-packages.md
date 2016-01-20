@@ -3,6 +3,8 @@
 主要なものは app と widget
 
 ## android.support.v17.leanback.app
+![](https://raw.githubusercontent.com/wiki/souji1103/Documents/images/androidtv/ss00000.jpg)
+
 * http://developer.android.com/intl/ja/reference/android/support/v17/leanback/app/package-summary.html
 * 高レベルなUI要素
 * 十数種類の Fragment と少しの Helper
@@ -12,7 +14,7 @@
   * android.app.Fragment 系列と android.support.v4.app.Fragment 系列の両方が用意されている 
 * BrowseFragment
   * 一覧
-  * “fastlane” navigation の1行と、各ヘッダが 1対1 対応する
+  * "fastlane"navigation(左カラム) の各1行と、右カラムの各ヘッダ(各行)が 1対1 対応する
 * DetailsFramgent
   * 一番上のレイヤーに表示する概要、ユーザが操作による幾つかのアクション、或いは追加/関連アイテムから構成される
   * DetailsOverviewRow などの概要を表示する Row を慣例的に ObjectAdapter の最初の要素に渡す
