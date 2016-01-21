@@ -1,6 +1,6 @@
 # Packages
 
-* 主要なものは app と widget
+* 先ず押さえるは app と widget
 
 ![](https://github.com/souji1103/Documents/wiki/images/androidtv/ss00002.jpg)
 
@@ -16,10 +16,10 @@
   * android.app.Fragment 系列と android.support.v4.app.Fragment 系列の両方が用意されている 
 * BrowseFragment
   * 一覧
-  * "fastlane"navigation(左カラム) の各1行と、右カラムの各ヘッダ(各行)が 1対1 対応する
+  * "fastlane" navigation (左カラム) の各1行と、右カラムの各ヘッダ(各行)が 1対1 対応する
 * DetailsFramgent
-  * 一番上のレイヤーに表示する概要、ユーザが操作による幾つかのアクション、或いは追加/関連アイテムから構成される
-  * DetailsOverviewRow などの概要を表示する Row を慣例的に ObjectAdapter の最初の要素に渡す
+  * 一番上のレイヤーに表示する"概要(overview)"、ユーザの操作による幾つかのアクション、追加/関連アイテム、などから構成される
+  * DetailsOverviewRow などの overview を表示する Row を慣例的に ObjectAdapter の最初の要素に渡す
 * PlaybackOverlayFragment
   * 再生制御
   * PlaybackControlGlue と一緒に使うのがおすすめ
@@ -33,14 +33,23 @@
 
 ### ObjectAdapter
 * 各データモデルのIF
-* データモデルから対応するPresenterを生成する
+* 用意されている concrete class は以下の3つ
+  * ArrayObjectAdapter
+  * SparseArrayObjectAdapter
+  * CursorObjectAdapter
 
 ### Presenter
 * View を生成し、データをbindする
-* 既存の Android の Adapter クラスに近い
+* 既存の Android の Adapter に近い
 
 ### PresenterSelector
-
+* ObjectAdapter から取得した Object に対応する Presenter を決定する
+* 一般に使われるのは以下の2つ
+  * SinglePresenterSelector
+  * ClassPresenterSelector
+* PresenterSelector を継承した自作 Selector を作る例
+  * ObjectAdapter が持っているデータモデルは全て同じ型だが、特定の field の値を見て View を出し分ける場合
+    * 型は同じであるので ClassPresenterSelector では対応出来ない
 
 ### DataModel
 * Row
