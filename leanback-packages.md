@@ -77,6 +77,7 @@
 BrowseFragment の例
 
 ```java
+public class MainFragment extends BrowseFragment {
     private void loadRows() {
         List<Movie> list = MovieList.setupMovies();
 
@@ -107,22 +108,40 @@ BrowseFragment の例
 
         setAdapter(mRowsAdapter);
     }
+}
 ```
 
 
 
 ### BrowseFragment.setAdapter に ObjectAdapter をセットする
+
+概要
 ```java
-public class XXXFragment extends BrowseFragment {
-    private init() {
-        ArrayObjectAdapter rowsAdapter = new ArrayObjectAdapter(new SinglePresenterSelector(new ListRowPresenter()));
-        setAdapter(rowsAdapter);
-    }
-}
+setAdapter(ObjectAdapter);
+```
+
+コード
+```java
+ArrayObjectAdapter rowsAdapter = new ArrayObjectAdapter(new SinglePresenterSelector(new ListRowPresenter()));
+setAdapter(rowsAdapter);
 ```
 
 ### rowsAdapter には各行に対応するデータモデルを add する
 そのため、データモデルに対応する Presenter は ListRowPresenter
+
+概要
+```java
+rowsAdapter.add(行のデータモデル);
+rowsAdapter.add(行のデータモデル);
+```
+
+コード
+```java
+rowsAdapter.add(行のデータモデル);
+rowsAdapter.add(行のデータモデル);
+```
+
+
 
 
 
