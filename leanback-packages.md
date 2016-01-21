@@ -76,7 +76,7 @@
 
 BrowseFragment の例
 
-```
+```java
     private void loadRows() {
         List<Movie> list = MovieList.setupMovies();
 
@@ -112,7 +112,7 @@ BrowseFragment の例
 
 
 ### BrowseFragment.setAdapter に ObjectAdapter をセットする
-```
+```java
 public class XXXFragment extends BrowseFragment {
     private init() {
         ArrayObjectAdapter rowsAdapter = new ArrayObjectAdapter(new SinglePresenterSelector(new ListRowPresenter()));
