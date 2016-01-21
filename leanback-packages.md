@@ -76,6 +76,41 @@
 
 BrowseFragment の例
 
+```
+    private void loadRows() {
+        List<Movie> list = MovieList.setupMovies();
+
+        mRowsAdapter = new ArrayObjectAdapter(new ListRowPresenter());
+        CardPresenter cardPresenter = new CardPresenter();
+
+        int i;
+        for (i = 0; i < NUM_ROWS; i++) {
+            if (i != 0) {
+                Collections.shuffle(list);
+            }
+            ArrayObjectAdapter listRowAdapter = new ArrayObjectAdapter(cardPresenter);
+            for (int j = 0; j < NUM_COLS; j++) {
+                listRowAdapter.add(list.get(j % 5));
+            }
+            HeaderItem header = new HeaderItem(i, MovieList.MOVIE_CATEGORY[i]);
+            mRowsAdapter.add(new ListRow(header, listRowAdapter));
+        }
+
+        HeaderItem gridHeader = new HeaderItem(i, "PREFERENCES");
+
+        GridItemPresenter mGridPresenter = new GridItemPresenter();
+        ArrayObjectAdapter gridRowAdapter = new ArrayObjectAdapter(mGridPresenter);
+        gridRowAdapter.add(getResources().getString(R.string.grid_view));
+        gridRowAdapter.add(getString(R.string.error_fragment));
+        gridRowAdapter.add(getResources().getString(R.string.personal_settings));
+        mRowsAdapter.add(new ListRow(gridHeader, gridRowAdapter));
+
+        setAdapter(mRowsAdapter);
+    }
+```
+
+
+
 ### BrowseFragment.setAdapter に ObjectAdapter をセットする
 ```
 public class XXXFragment extends BrowseFragment {
