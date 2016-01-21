@@ -12,8 +12,8 @@
 ![](https://github.com/souji1103/Documents/wiki/images/androidtv/ss00000.jpg)
 
 ### Fragment
-* XXXSupportFragment と XXXFragment の両方用意されているが機能は同じ
-  * android.app.Fragment 系列と android.support.v4.app.Fragment 系列の両方が用意されている 
+* XXXFragment と XXXSupportFragment の両方が用意されているが同じもの
+  * android.app.Fragment 系列と android.support.v4.app.Fragment 系列の違い 
 * BrowseFragment
   * 一覧
   * "fastlane" navigation (左カラム) の各1行と、右カラムの各ヘッダ(各行)が 1対1 対応する
@@ -39,6 +39,7 @@
   * CursorObjectAdapter
 
 ### Presenter
+![](https://github.com/souji1103/Documents/wiki/images/androidtv/ss00003.jpg)
 * View を生成し、データをbindする
 * 既存の Android の Adapter に近い
 
@@ -51,28 +52,48 @@
   * ObjectAdapter が持っているデータモデルは全て同じ型だが、特定の field の値を見て View を出し分ける場合
     * 型は同じであるので ClassPresenterSelector では対応出来ない
 
-### DataModel
-* Row
-* ListRow
+### データモデル
+![](https://github.com/souji1103/Documents/wiki/images/androidtv/ss00004.jpg)
+* Row のサブクラスなど
+* Presenter と 1対1 になっている事が殆ど
+  * ListRow → ListRowPresenter
+    * 水平方向のアイテムのリストを表現するために、ObjectAdapter を必要とする
 
 ### View
 ### Action
 
-
-
-
-
-
-
-
-
-# MVP
-
-https://commons.wikimedia.org/wiki/File:Model_View_Presenter_GUI_Design_Pattern.png
-
 # Flow
 
+## Model-View-Presenter
+* https://commons.wikimedia.org/wiki/File:Model_View_Presenter_GUI_Design_Pattern.png
+* leanback の場合には Model と Presenter の間に ObjectAdapter が入る
 
+
+## 
+
+
+## Fragment に setAdapter するまで
+
+BrowseFragment の例
+
+### BrowseFragment.setAdapter に ObjectAdapter をセットする
+```
+public class XXXFragment extends BrowseFragment {
+    private init() {
+        ArrayObjectAdapter rowsAdapter = new ArrayObjectAdapter(new SinglePresenterSelector(new ListRowPresenter()));
+        setAdapter(rowsAdapter);
+    }
+}
+```
+
+### rowsAdapter には各行に対応するデータモデルを add する
+そのため、データモデルに対応する Presenter は ListRowPresenter
+
+
+
+
+
+* Row の
 
 
 
