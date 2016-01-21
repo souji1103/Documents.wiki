@@ -72,9 +72,7 @@
 ## 
 
 
-## Fragment に setAdapter するまで
-
-BrowseFragment の例
+## Android Studio が生成するサンプルアプリの BrowseFragment の例
 
 ```java
 public class MainFragment extends BrowseFragment {
@@ -111,13 +109,11 @@ public class MainFragment extends BrowseFragment {
 }
 ```
 
-
-
-### BrowseFragment.setAdapter に ObjectAdapter をセットする
+### BrowseFragment.setAdapter に ObjectAdapter をセットするところがゴール
 
 概要
 ```java
-setAdapter(ObjectAdapter);
+BrowserFragment.setAdapter(ObjectAdapter);
 ```
 
 コード
@@ -126,30 +122,22 @@ ArrayObjectAdapter rowsAdapter = new ArrayObjectAdapter(new SinglePresenterSelec
 setAdapter(rowsAdapter);
 ```
 
-### rowsAdapter には各行に対応するデータモデルを add する
-そのため、データモデルに対応する Presenter は ListRowPresenter
+* ObjectAdapter には各行に対応するデータモデルを add する必要があるので、ArrayObjectAdapter を使う
+* 各行に対応するデータモデルから、水平方向にアイテムのリストを生成する必要があるため、データモデルには ListRow を使い、Presenter は ListRowPresenter を使う
 
 概要
 ```java
-rowsAdapter.add(行のデータモデル);
-rowsAdapter.add(行のデータモデル);
+rowsAdapter.add(ListRow-A);
+rowsAdapter.add(ListRow-B);
 ```
 
 コード
 ```java
-rowsAdapter.add(行のデータモデル);
-rowsAdapter.add(行のデータモデル);
+for(){
+    ArrayObjectAdapter listRowAdapter = new ArrayObjectAdapter(cardPresenter);
+    rowsAdapter.add(listRowAdapter);
+}
 ```
-
-
-
-
-
-
-
-* Row の
-
-
 
 # Documents
 
