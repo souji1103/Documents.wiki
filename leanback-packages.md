@@ -85,9 +85,8 @@ public class MainFragment extends BrowseFragment {
 private void buildRowsAdapter() {
     mRowsAdapter = new ArrayObjectAdapter(new ListRowPresenter());
 
-    for (int i = 0; i < NUM_ROWS; ++i) {
-        ArrayObjectAdapter listRowAdapter = new ArrayObjectAdapter(
-                new StringPresenter());
+    for (int i = 0; i < 2; ++i) {
+        ArrayObjectAdapter listRowAdapter = new ArrayObjectAdapter(new StringPresenter());
         listRowAdapter.add("Media Item 1");
         listRowAdapter.add("Media Item 2");
         listRowAdapter.add("Media Item 3");
