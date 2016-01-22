@@ -83,7 +83,7 @@
 ```java
 public class MainFragment extends BrowseFragment {
 private void buildRowsAdapter() {
-    mRowsAdapter = new ArrayObjectAdapter(new ListRowPresenter());
+    rowsAdapter = new ArrayObjectAdapter(new ListRowPresenter());
 
     for (int i = 0; i < 2; ++i) {
         ArrayObjectAdapter listRowAdapter = new ArrayObjectAdapter(new StringPresenter());
@@ -91,10 +91,10 @@ private void buildRowsAdapter() {
         listRowAdapter.add("Media Item 2");
         listRowAdapter.add("Media Item 3");
         HeaderItem header = new HeaderItem(i, "Category " + i, null);
-        mRowsAdapter.add(new ListRow(header, listRowAdapter));
+        rowsAdapter.add(new ListRow(header, listRowAdapter));
     }
 
-    mBrowseFragment.setAdapter(mRowsAdapter);
+    setAdapter(mRowsAdapter);
 }
 }
 ```
