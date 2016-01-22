@@ -94,7 +94,7 @@ private void buildRowsAdapter() {
         rowsAdapter.add(new ListRow(header, listRowAdapter));
     }
 
-    setAdapter(mRowsAdapter);
+    setAdapter(rowsAdapter);
 }
 }
 ```
