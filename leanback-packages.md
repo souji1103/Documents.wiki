@@ -32,11 +32,8 @@
 * 低レベルなUI要素
 
 ### ObjectAdapter
-* 各データモデルのIF
-* 用意されている concrete class は以下の3つ
-  * ArrayObjectAdapter
-  * SparseArrayObjectAdapter
-  * CursorObjectAdapter
+* 各データモデルに対するIF
+* concrete class の ArrayObjectAdapter を使う事が殆ど
 
 ### Presenter
 ![](https://github.com/souji1103/Documents/wiki/images/androidtv/ss00003.jpg)
@@ -60,7 +57,11 @@
     * 水平方向のアイテムのリストを表現するために、ObjectAdapter を必要とする
 
 ### View
+* 色々
+
 ### Action
+![](https://github.com/souji1103/Documents/wiki/images/androidtv/ss00007.jpg)
+* プレイバックコントロールビューで使われる
 
 # Flow
 
