@@ -32,6 +32,7 @@
 * 低レベルなUI要素
 
 ### ObjectAdapter
+![](https://github.com/souji1103/Documents/wiki/images/androidtv/ss00005.jpg)
 * 各データモデルに対するIF
 * concrete class の ArrayObjectAdapter を使う事が殆ど
 
@@ -41,6 +42,7 @@
 * 既存の Android の Adapter に近い
 
 ### PresenterSelector
+![](https://github.com/souji1103/Documents/wiki/images/androidtv/ss00006.jpg)
 * ObjectAdapter から取得した Object に対応する Presenter を決定する
 * 一般に使われるのは以下の2つ
   * SinglePresenterSelector
@@ -52,12 +54,15 @@
 ### データモデル
 ![](https://github.com/souji1103/Documents/wiki/images/androidtv/ss00004.jpg)
 * Row のサブクラスなど
-* Presenter と 1対1 になっている事が殆ど
+* Presenter と 1対1 にするのが基本
   * ListRow → ListRowPresenter
     * 水平方向のアイテムのリストを表現するために、ObjectAdapter を必要とする
 
 ### View
-* 色々
+* ViewGroup のサブクラスでコンテナとなるもの
+  * ListRowView
+* RecyclerView コンテナ内の実際にレンダリングしているView
+  * HorizontalGridView
 
 ### Action
 ![](https://github.com/souji1103/Documents/wiki/images/androidtv/ss00007.jpg)
@@ -73,40 +78,25 @@
 ## 
 
 
-## Android Studio が生成するサンプルアプリの BrowseFragment の例
+## ex
 
 ```java
 public class MainFragment extends BrowseFragment {
-    private void loadRows() {
-        List<Movie> list = MovieList.setupMovies();
+private void buildRowsAdapter() {
+    mRowsAdapter = new ArrayObjectAdapter(new ListRowPresenter());
 
-        mRowsAdapter = new ArrayObjectAdapter(new ListRowPresenter());
-        CardPresenter cardPresenter = new CardPresenter();
-
-        int i;
-        for (i = 0; i < NUM_ROWS; i++) {
-            if (i != 0) {
-                Collections.shuffle(list);
-            }
-            ArrayObjectAdapter listRowAdapter = new ArrayObjectAdapter(cardPresenter);
-            for (int j = 0; j < NUM_COLS; j++) {
-                listRowAdapter.add(list.get(j % 5));
-            }
-            HeaderItem header = new HeaderItem(i, MovieList.MOVIE_CATEGORY[i]);
-            mRowsAdapter.add(new ListRow(header, listRowAdapter));
-        }
-
-        HeaderItem gridHeader = new HeaderItem(i, "PREFERENCES");
-
-        GridItemPresenter mGridPresenter = new GridItemPresenter();
-        ArrayObjectAdapter gridRowAdapter = new ArrayObjectAdapter(mGridPresenter);
-        gridRowAdapter.add(getResources().getString(R.string.grid_view));
-        gridRowAdapter.add(getString(R.string.error_fragment));
-        gridRowAdapter.add(getResources().getString(R.string.personal_settings));
-        mRowsAdapter.add(new ListRow(gridHeader, gridRowAdapter));
-
-        setAdapter(mRowsAdapter);
+    for (int i = 0; i < NUM_ROWS; ++i) {
+        ArrayObjectAdapter listRowAdapter = new ArrayObjectAdapter(
+                new StringPresenter());
+        listRowAdapter.add("Media Item 1");
+        listRowAdapter.add("Media Item 2");
+        listRowAdapter.add("Media Item 3");
+        HeaderItem header = new HeaderItem(i, "Category " + i, null);
+        mRowsAdapter.add(new ListRow(header, listRowAdapter));
     }
+
+    mBrowseFragment.setAdapter(mRowsAdapter);
+}
 }
 ```
 
